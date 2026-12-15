@@ -1,0 +1,229 @@
+/* Mapa Territorial em Google Satélite e Cadastro Comunitário de Demanda */
+.mapa__cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.75rem;
+}
+
+.mapa__controles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.mapa__controle {
+  min-height: 2rem;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 999px;
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mapa__controle:hover {
+  background: var(--cor-primaria-clara);
+}
+
+.mapa__controle[aria-pressed="true"] {
+  border-color: var(--cor-primaria);
+  background: var(--cor-primaria);
+  color: #ffffff;
+}
+
+.mapa__controle--zoom {
+  min-width: 2rem;
+  padding: 0.2rem 0.45rem;
+  font-weight: 700;
+}
+
+.mapa__satelite {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: #183226;
+}
+
+.mapa__area[data-camada="esquematico"] .mapa__satelite {
+  display: none;
+}
+
+.mapa__area:not([data-camada="esquematico"]) .mapa__grade line {
+  stroke: rgb(255 255 255 / 22%);
+}
+
+.mapa__bloco-satelite {
+  position: absolute;
+  display: block;
+  max-width: none;
+  border: 0;
+  user-select: none;
+  pointer-events: none;
+}
+
+.mapa__atribuicao {
+  position: absolute;
+  right: 0.4rem;
+  bottom: 0.35rem;
+  z-index: 2;
+  padding: 0.12rem 0.45rem;
+  border-radius: 0.3rem;
+  background: rgb(18 28 22 / 78%);
+  color: #f7f9f7;
+  font-size: 0.7rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.mapa__area[data-camada="esquematico"] .mapa__atribuicao {
+  background: rgb(255 255 255 / 88%);
+  color: var(--cor-texto-suave);
+  border: 1px solid var(--cor-borda);
+}
+
+.mapa__marcadores {
+  z-index: 3;
+}
+
+.mapa__area:not([data-camada="esquematico"]) .mapa__ponto {
+  border-width: 2.5px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 60%), 0 0 0 2px rgb(18 28 22 / 45%);
+}
+
+.mapa__ponto--novo {
+  width: auto;
+  min-width: 2.85rem;
+  height: 2.1rem;
+  padding: 0 0.55rem;
+  border-radius: 999px;
+  border: 2px solid #ffffff;
+  background: #9c3d10;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.mapa__area--selecionando {
+  cursor: crosshair;
+  outline: 3px solid #9c3d10;
+  outline-offset: 2px;
+}
+
+.mapa__aviso-selecao {
+  margin: 0;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid #d9a589;
+  border-radius: 0.45rem;
+  background: #fdf2eb;
+  color: #7c2d0c;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.mapa__aviso-selecao[hidden] {
+  display: none;
+}
+
+.mapa__rodape {
+  margin: 0;
+  font-size: 0.82rem;
+}
+
+.mapa__link-externo {
+  color: var(--cor-primaria);
+  font-weight: 600;
+}
+
+.nova-demanda {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+  padding: 0.95rem 1.05rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-superficie-reservada);
+}
+
+.nova-demanda__topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+}
+
+.nova-demanda__apoio {
+  flex: 1 1 16rem;
+  margin: 0;
+  color: var(--cor-texto-suave);
+  font-size: 0.88rem;
+}
+
+.nova-demanda__titulo {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.nova-demanda__form {
+  gap: 0.85rem;
+  padding: 1rem;
+}
+
+.nova-demanda__grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.75rem;
+}
+
+.nova-demanda__nota-prioridade {
+  align-self: end;
+  margin: 0 0 0.15rem;
+  color: var(--cor-texto-suave);
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+.nova-demanda__opcoes-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 0.25rem 0.75rem;
+}
+
+.nova-demanda__coordenadas {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.75rem;
+  border: 1px dashed var(--cor-borda);
+  border-radius: 0.5rem;
+  background: var(--cor-superficie-reservada);
+}
+
+.nova-demanda__confirmacao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #9cc7a9;
+  border-radius: 0.5rem;
+  background: #e1f2e6;
+  color: #1d5a33;
+}
+
+.nova-demanda__confirmacao[hidden] {
+  display: none;
+}
+
+.nova-demanda__confirmacao-texto {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}

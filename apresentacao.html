@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conecta Territórios — Apresentação</title>
+<style>
+  :root{
+    --bg:#f5f1e8; --card:#ffffff; --ink:#1f2937; --muted:#6b7280;
+    --accent:#2d6a4f; --accent2:#40916c; --accent-soft:#d8f3dc;
+    --border:#ddd5c7; --warn:#92400e; --warn-bg:#fef3c7;
+    --radius:16px; --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font)}
+  .wrap{max-width:1060px;margin:0 auto;padding:24px 20px 12px}
+  .deck{position:relative}
+  .slide{display:none;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+    box-shadow:0 10px 30px rgba(31,41,55,.12);padding:clamp(22px,4vw,52px);
+    aspect-ratio:16/9;overflow:hidden;flex-direction:column}
+  .slide.active{display:flex}
+  .slide h1,.slide h2{margin:0 0 12px;line-height:1.1}
+  .slide h1{font-size:clamp(28px,4.2vw,52px);letter-spacing:-.02em}
+  .slide h2{font-size:clamp(22px,2.6vw,34px);color:var(--accent)}
+  .slide p{font-size:clamp(14px,1.5vw,19px);line-height:1.55;margin:0 0 10px;color:var(--ink)}
+  .slide .lead{font-size:clamp(16px,1.8vw,23px);color:var(--muted)}
+  .kicker{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent);background:var(--accent-soft);padding:6px 12px;border-radius:999px;margin-bottom:14px}
+  .tag{display:inline-block;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;
+    background:var(--accent-soft);color:var(--accent);margin:3px 6px 3px 0}
+  .grid{display:grid;gap:14px}
+  .grid.c2{grid-template-columns:1fr 1fr}
+  .grid.c3{grid-template-columns:repeat(3,1fr)}
+  .card{background:#faf8f2;border:1px solid var(--border);border-radius:12px;padding:14px}
+  .card h3{margin:0 0 6px;font-size:clamp(14px,1.5vw,18px);color:var(--accent)}
+  .card p{font-size:clamp(12px,1.25vw,15px);margin:0;color:var(--muted)}
+  .card ul{margin:6px 0 0;padding-left:18px}
+  .card li{font-size:clamp(12px,1.25vw,15px);line-height:1.45;color:var(--muted);margin-bottom:6px}
+  .bullets{margin:0;padding-left:20px}
+  .bullets li{font-size:clamp(14px,1.5vw,19px);line-height:1.5;margin-bottom:9px}
+  .bullets li strong{color:var(--accent)}
+  .badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+  .badge.ia{background:#ede9fe;color:#5b21b6}
+  .badge.priv{background:var(--warn-bg);color:var(--warn)}
+  .badge.ok{background:var(--accent-soft);color:var(--accent)}
+  .cover{position:relative;justify-content:center;background:linear-gradient(135deg,#2d6a4f 0%,#1b4332 100%);color:#fff;border:none}
+  .cover h1{color:#fff;max-width:16ch}
+  .cover .lead{color:#d8f3dc}
+  .cover .kicker{background:rgba(255,255,255,.16);color:#fff}
+  .cover .meta{margin-top:22px;font-size:14px;color:#b7e4c7}
+  .cover-qr{position:absolute;right:clamp(18px,3vw,34px);bottom:clamp(18px,3vw,28px);
+    width:clamp(140px,15vw,190px);background:#fff;color:var(--ink);border-radius:14px;
+    padding:10px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+  .cover-qr img{display:block;width:100%;height:auto;border-radius:6px}
+  .cover-qr p{margin:6px 0 0;font-size:10px;line-height:1.25;color:var(--muted)}
+  .cover-qr strong{display:block;font-size:11px;color:var(--accent)}
+  .thanks{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(180px,.75fr);gap:26px;align-items:center;width:100%}
+  .qr-card{background:#fff;color:var(--ink);border-radius:16px;padding:14px;text-align:center;
+    box-shadow:0 10px 24px rgba(0,0,0,.18)}
+  .qr-card img{display:block;width:100%;max-width:210px;height:auto;margin:0 auto 8px}
+  .qr-card.qr-large img{max-width:280px}
+  .qr-card p{margin:0;font-size:11px;line-height:1.35;color:var(--muted);word-break:break-all}
+  .qr-card strong{display:block;font-size:13px;color:var(--accent);margin-bottom:2px}
+  .mock{display:grid;grid-template-columns:150px 1fr 190px;gap:10px;height:100%}
+  .mock .panel{background:#faf8f2;border:1px solid var(--border);border-radius:10px;padding:9px;overflow:hidden}
+  .mock .line{height:7px;border-radius:4px;background:#e7e1d3;margin:6px 0}
+  .mock .line.sm{width:70%}
+  .mock .line.md{width:88%}
+  .mock .dot{height:8px;border-radius:4px;background:var(--accent-soft);margin:5px 0}
+  .mock .timeline{border-left:2px solid var(--accent);padding-left:9px;margin-left:4px}
+  .mock .ev{position:relative;margin-bottom:8px;font-size:10px;color:var(--muted)}
+  .mock .ev::before{content:"";position:absolute;left:-14px;top:3px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  .mock .chip{display:inline-block;font-size:9px;padding:2px 6px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin:2px}
+  .footer{display:flex;align-items:center;justify-content:space-between;margin-top:12px;color:var(--muted);font-size:12px}
+  .nav{display:flex;gap:8px;align-items:center}
+  .nav button{border:1px solid var(--border);background:var(--card);color:var(--ink);border-radius:10px;
+    padding:8px 14px;font-size:14px;cursor:pointer}
+  .nav button:hover{border-color:var(--accent);color:var(--accent)}
+  .hint{font-size:12px;color:var(--muted)}
+  .cols{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;flex:1;min-height:0}
+  .fill{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+  .num{font-size:clamp(30px,4vw,46px);font-weight:800;color:var(--accent);line-height:1}
+  .num small{font-size:13px;font-weight:600;color:var(--muted)}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .note{font-size:12px;color:var(--muted);margin-top:8px}
+  .who{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;flex:1;min-height:0}
+  .who .card{display:flex;flex-direction:column}
+  .who .card h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}
+  .who .role{font-size:11px;font-weight:600;color:var(--muted)}
+  .who ul{margin:6px 0 0;padding-left:16px}
+  .who li{font-size:clamp(11px,1.15vw,13.5px);line-height:1.4;color:var(--muted);margin-bottom:5px}
+  .who .metric{margin-top:auto;padding-top:8px;font-size:11px;font-weight:700;color:var(--accent)}
+  @media (max-width:720px){
+    .grid.c2,.grid.c3,.cols,.split{grid-template-columns:1fr}
+    .slide{aspect-ratio:auto;min-height:420px}
+    .mock{grid-template-columns:1fr}
+    .mock .panel:nth-child(2){display:none}
+  }
+  @media print{
+    @page{size:landscape;margin:0}
+    body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .wrap{max-width:none;padding:0}
+    .slide{display:flex!important;box-shadow:none;border:none;page-break-after:always;aspect-ratio:auto;min-height:90vh}
+    .footer{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="deck" id="deck">
+
+    <section class="slide cover active">
+      <span class="kicker">Mestrado · IA Generativa nas Ciências da Saúde</span>
+      <h1>Conecta Territórios</h1>
+      <p class="lead">Monitoramento das Demandas Territoriais Monitoradas das comunidades tradicionais da Baixada Santista — com IA consultiva e soberania comunitária.</p>
+      <p class="meta">Aula de 16/12/2026 · Equipe Conecta Territórios</p>
+      <div class="cover-qr">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAfQAAAH0AQMAAADxGE3JAAAABlBMVEX///8AAABVwtN+AAAACXBIWXMAAA7EAAAOxAGVKw4bAAACw0lEQVR4nO3dMZLqMAyAYTNbbMkROEqOlhwtR8kRtqRg0IttyVKybJMwzxS/mk2MP1MJO7JhUyKInjGIx3O9v5ar9eJbftYXp8urlzVmPB5/0rdUHGuHJY8Z+j5iul4LKnHD4/H9/UWTefVfa9LfLP9LgucXa9sa9+JH0TY8Hv9u/1dOr/3wePxHe6nzr0VbP89J52Q8Hv9OH3K1+pQkz7UtrqVNL2e7xOPx/b2HrZ9Lrrf602M7/4bA4/Hn/DZ269/Vh1y9xJx+HXg8/n/6tn6WWvStUW7zULEmLDH/f/B4/Dt8q/Wmsv7VuJcX9fl1yWPansxkNeEZj8d39dquC+mHX4qNaRupqZ6JSF4nTng8/hP81fO/Petq7J6JU60fS6tJ4fH44771HcXjqXPyGHLaalKyO5OEx+M7eX3+LbViy3UR/0zY7L/qOrvWlK3+jMfjT3k9V/Rsz6+NTTVLb3EojcXzF4/H9/I5rrVv9XPS0P2b3abrmP9s6sd4PP6gj+ta69LmZAlnekNbjpvOv3g8vpfXCPWnHJ7cNRZjL/Zv8Hj8UT/4sYew/m19xc8/+Jh+zhePx/f0KSU71zv5+UHZ1J/ad1LDUjp8fuDx+IN+yDf3fXvzoyX3YHleQKz/4vH4zj5fTL5/o2m/31MN6+xd/uPx+C5+W2tqfb8dpTjm4GvqhMfjz3vNX9sgLSkaak2hLccooQ2Px3+AT7tz9e2sfas/2VDtMwGPx5/z22jn72sMfiZCfr0PHo/v7QfxCHl98daHF6c25wwXfQs8Hn/cJ4sw/7bn1ynfBV/62e2Mx+N7+4vexPVzq//uzg9q/Pr+DR6Pf4MXf1bd/P+XefObSH5OH4/Hf47X75+GsO96i52TmOzDIeHx+LPeYgxnjUQ0f/O9rn/DbzLg8fjP8B4+/4p1GV/lfx1zwePxnT1B9It/etRcsenzfd4AAAAASUVORK5CYII=" alt="QR code para acessar o site do projeto">
+        <p><strong>Escaneie para acessar</strong>o painel do projeto</p>
+      </div>
+    </section>
+
+    <section class="slide">
+      <span class="kicker">Problema</span>
+      <h2>As demandas existem. O acompanhamento, não.</h2>
+      <ul class="bullets">
+        <li><strong>Demandas coletivas</strong> vêm do plano de gestão territorial (PGTA) e de relatos novos, mas o acompanhamento fica em conversas e planilhas.</li>
+        <li><strong>Prazos vencidos</strong> passam em silêncio; a comunidade refaz pedidos e perde a prova de quem nunca respondeu.</li>
+        <li>Qualquer tela que mostre relatos corre o risco de violar a <strong>privacidade</strong> das pessoas citadas.</li>
+      </ul>
+      <div class="note">Perguntas sem resposta rápida: quais demandas existem? para qual órgão foram? o que a IA sugeriu e o que o moderador decidiu?</div>
+    </section>
+
+    <section class="slide">
+      <span class="kicker">Contexto territorial</span>
+      <h2>Terra Indígena Piaçaguera e a Baixada Santista</h2>
+      <div class="grid c2">
+        <div class="card"><h3>Território e comunidades</h3><p>12 aldeias na TI Piaçaguera; estrutura compatível com comunidades caiçaras e quilombolas.</p></div>
+        <div class="card"><h3>Eixos do PGTA</h3><p>7 eixos temáticos (com subtemas em sustentabilidade) e listas de demandas coletivas.</p></div>
+        <div class="card"><h3>Órgãos responsáveis</h3><p>Funai, MPI, Sesai/DSEI, Seduc-SP, Sabesp, Elektro, Prefeitura de Peruíbe.</p></div>
+        <div class="card"><h3>Dados</h3><p>Uso exclusivo de dados coletivos, fictícios ou anonimizados. Nunca dados pessoais sensíveis.</p></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <span class="kicker">Acesso rápido</span>
+      <h2>Acesse o projeto agora</h2>
+      <div class="split">
+        <div class="fill" style="justify-content:center">
+          <p class="lead">Aponte a câmera do celular para o QR code ao lado.</p>
+          <ul class="bullets">
+            <li><strong>Site do projeto:</strong> abre o painel do Conecta Territórios.</li>
+            <li><strong>Durante a aula:</strong> navegue pelos perfis e veja as demandas.</li>
+            <li><strong>Link público:</strong> pode ser acessado por toda a turma.</li>
+          </ul>
+        </div>
+        <div class="qr-card qr-large">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAfQAAAH0AQMAAADxGE3JAAAABlBMVEX///8AAABVwtN+AAAACXBIWXMAAA7EAAAOxAGVKw4bAAACw0lEQVR4nO3dMZLqMAyAYTNbbMkROEqOlhwtR8kRtqRg0IttyVKybJMwzxS/mk2MP1MJO7JhUyKInjGIx3O9v5ar9eJbftYXp8urlzVmPB5/0rdUHGuHJY8Z+j5iul4LKnHD4/H9/UWTefVfa9LfLP9LgucXa9sa9+JH0TY8Hv9u/1dOr/3wePxHe6nzr0VbP89J52Q8Hv9OH3K1+pQkz7UtrqVNL2e7xOPx/b2HrZ9Lrrf602M7/4bA4/Hn/DZ269/Vh1y9xJx+HXg8/n/6tn6WWvStUW7zULEmLDH/f/B4/Dt8q/Wmsv7VuJcX9fl1yWPansxkNeEZj8d39dquC+mHX4qNaRupqZ6JSF4nTng8/hP81fO/Petq7J6JU60fS6tJ4fH44771HcXjqXPyGHLaalKyO5OEx+M7eX3+LbViy3UR/0zY7L/qOrvWlK3+jMfjT3k9V/Rsz6+NTTVLb3EojcXzF4/H9/I5rrVv9XPS0P2b3abrmP9s6sd4PP6gj+ta69LmZAlnekNbjpvOv3g8vpfXCPWnHJ7cNRZjL/Zv8Hj8UT/4sYew/m19xc8/+Jh+zhePx/f0KSU71zv5+UHZ1J/ad1LDUjp8fuDx+IN+yDf3fXvzoyX3YHleQKz/4vH4zj5fTL5/o2m/31MN6+xd/uPx+C5+W2tqfb8dpTjm4GvqhMfjz3vNX9sgLSkaak2hLccooQ2Px3+AT7tz9e2sfas/2VDtMwGPx5/z22jn72sMfiZCfr0PHo/v7QfxCHl98daHF6c25wwXfQs8Hn/cJ4sw/7bn1ynfBV/62e2Mx+N7+4vexPVzq//uzg9q/Pr+DR6Pf4MXf1bd/P+XefObSH5OH4/Hf47X75+GsO96i52TmOzDIeHx+LPeYgxnjUQ0f/O9rn/DbzLg8fjP8B4+/4p1GV/lfx1zwePxnT1B9It/etRcsenzfd4AAAAASUVORK5CYII=" alt="QR code para acessar o site do projeto">
+          <p><strong>Escaneie para acessar</strong>democrats-screens-arizona-banner.trycloudflare.com</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <span class="kicker">Objetivo</span>
+      <h2>Um painel único para registrar, acompanhar e cobrar</h2>
+      <div class="fill" style="justify-content:flex-start;padding-top:8px">
+        <ul class="bullets">
+          <li><strong>Acompanhar</strong> cada demanda do início ao fim.</li>
+          <li><strong>Cobrar respostas</strong> dos órgãos, com prazo e histórico.</li>
+          <li><strong>IA consultiva</strong> que ajuda a organizar, sem decidir, priorizar ou reescrever a voz da comunidade.</li>
+          <li><strong>Soberania comunitária</strong>: a comunidade decide o que pode ser público.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slide">
+      <span class="kicker">Solução</span>
+      <h2>Quatro partes que trabalham juntas</h2>
+      <div class="grid c2">
+        <div class="card"><h3>1 · Filtros que continuam ativos</h3><p>Escolha comunidade, tema, situação, prioridade, órgão e prazo. O filtro continua valendo quando você navega.</p></div>
+        <div class="card"><h3>2 · Lista + mapa satélite</h3><p>Veja a situação e o prazo de cada demanda. O mapa mostra a TI Piaçaguera e a posição aproximada das demandas restritas.</p></div>
+        <div class="card"><h3>3 · Ficha da demanda</h3><p>Leia o relato original, acompanhe encaminhamentos e respostas e veja o histórico de mudanças.</p></div>
+        <div class="card"><h3>4 · Cadastro comunitário</h3><p>A comunidade registra novas demandas. O Moderador define a prioridade, e o sistema avisa se aparecerem dados pessoais.</p></div>
+      </div>
+      <div class="note">O visual foi escolhido em conjunto; cadastro e mapa chegaram nas últimas entregas.</div>
+    </section>
+
+    <section class="slide">
+      <span class="kicker">Última entrega</span>
+      <h2>O que melhorou desde a primeira versão</h2>
+      <div class="grid c3">
+        <div class="card"><h3>Cadastro comunitário</h3><p>A comunidade cadastra uma demanda para uma, várias ou todas as comunidades. O Moderador define a prioridade, e o sistema avisa se aparecerem dados pessoais.</p></div>
+        <div class="card"><h3>Mapa satélite</h3><p>Mapa com imagem de satélite da TI Piaçaguera. A posição pode ser marcada com um clique ou por coordenadas; demandas restritas aparecem aproximadas.</p></div>
+        <div class="card"><h3>Edição de posição</h3><p>O Moderador corrige a posição na ficha. O sistema registra quem mudou, quando e os valores anterior e novo.</p></div>
+      </div>
+      <div class="note">Últimas entregas integradas · 236 testes automáticos · nenhuma pendência aberta.</div>
+    </section>
+
+    <section class="slide">
+      <span class="kicker">Nova função</span>
+      <h2>Agora dá para incluir novas demandas</h2>
+      <div class="split">
+        <div>
+          <ul class="bullets">
+            <li><strong>Cadastro pelo painel:</strong> a comunidade registra a nova demanda sem sair do sistema.</li>
+            <li><strong>Uma ou várias comunidades:</strong> a mesma demanda pode valer para uma, várias ou todas.</li>
+            <li><strong>Relato preservado:</strong> a demanda entra no fluxo normal, com status e histórico.</li>
+          </ul>
+        </div>
+        <div>
+          <ul class="bullets">
+            <li><strong>Prioridade:</strong> o Moderador define a prioridade da nova demanda.</li>
+            <li><strong>Privacidade:</strong> o sistema alerta se aparecerem dados pessoais no texto.</li>
+            <li><strong>Acompanhamento:</strong> a demanda passa a aparecer na lista e entra no fluxo de cobrança.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note">O painel deixou de ser só consulta: agora também recebe novas demandas da comunidade.</div>
+    </section>
+
+    <section class="slide">
+      <span class="kicker">Demonstração</span>
+      <h2>Como usar o painel, passo a passo</h2>
+      <div class="split">
+        <div>
+          <ol class="bullets">
+            <li><strong>Painel:</strong> escolha o perfil e filtre por comunidade, tema e prazo vencido.</li>
+            <li><strong>Lista:</strong> veja a situação, a prioridade e o ponto aproximado no mapa.</li>
+            <li><strong>Ficha:</strong> leia o relato original, veja a linha do tempo e o histórico.</li>
+          </ol>
+        </div>
+        <div>
+          <ol class="bullets" start="4">
+            <li><strong>IA consultiva:</strong> aceite, edite ou rejeite a sugestão, explicando o motivo.</li>
+            <li><strong>Cadastro:</strong> registre uma demanda coletiva e veja o alerta de dados pessoais.</li>
+            <li><strong>Mapa:</strong> marque ou edite a posição e veja o registro no histórico.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="note">Demonstração ao vivo · dados fictícios · nenhuma pessoa real é identificada.</div>
+    </section>
+
+    <section class="slide">
+      <span class="kicker">IA consultiva</span>
+      <h2>A IA sugere. A comunidade decide.</h2>
+      <div class="split">
+        <div>
+          <ul class="bullets">
+            <li>Sugere <strong>temas</strong> e <strong>órgãos responsáveis</strong> para cada demanda.</li>
+            <li>Avisa quando duas demandas parecem <strong>semelhantes ou repetidas</strong>, sem juntá-las automaticamente.</li>
+            <li>Gera um <strong>resumo coletivo</strong> mantendo as falas originais entre aspas.</li>
+          </ul>
+        </div>
+        <div>
+          <ul class="bullets">
+            <li><strong>Não</strong> define prioridade.</li>
+            <li><strong>Não</strong> reescreve o relato original.</li>
+            <li><strong>Não</strong> publica, restringe, junta nem esconde demandas.</li>
+            <li>Aceitar, editar ou rejeitar é sempre decisão humana; editar ou rejeitar exige justificativa.</li>
+          </ul>
+        </div>
+      </div>
+      <span class="badge ia">A IA é consultiva: toda sugestão aparece como proposta, não como decisão</span>
+    </section>
+
+    <section class="slide">
+      <span class="kicker">Privacidade e governança</span>
+      <h2>A comunidade decide quem vê</h2>
+      <div class="grid c2">
+        <div class="card"><h3>Quem vê a demanda</h3><p>Toda demanda nasce <strong>restrita à comunidade</strong>. Só o Moderador pode torná-la pública, e essa mudança fica registrada.</p></div>
+        <div class="card"><h3>Três tipos de acesso</h3><p><strong>Moderador:</strong> cuida da própria comunidade. <strong>Registrador:</strong> cadastra e edita as próprias demandas. <strong>Visitante:</strong> vê apenas o que é público.</p></div>
+        <div class="card"><h3>Dados pessoais</h3><p>Usamos dados fictícios ou anonimizados. O sistema alerta CPF, telefone, e-mail e termos de saúde; dados pessoais não vão para modelos externos.</p></div>
+        <div class="card"><h3>Histórico</h3><p>Toda decisão da IA e toda mudança de visibilidade ficam registradas na demanda.</p></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <span class="kicker">Como foi feito</span>
+      <h2>Simples de rodar, fácil de testar</h2>
+      <div class="cols">
+        <div>
+          <ul class="bullets">
+            <li><strong>Tecnologia:</strong> HTML, CSS e JavaScript; os testes são automáticos.</li>
+            <li><strong>Regras separadas da tela:</strong> fica mais fácil corrigir, testar e evoluir.</li>
+            <li><strong>Dados em um único lugar:</strong> hoje usamos dados fictícios; no futuro, dá para trocar por dados reais.</li>
+          </ul>
+        </div>
+        <div class="fill" style="justify-content:center;gap:14px">
+          <div class="num">236<small> testes automáticos</small></div>
+          <div class="num">19<small> arquivos de teste</small></div>
+          <div class="num">~40s<small> para rodar tudo</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <span class="kicker">Como trabalhamos</span>
+      <h2>Do planejamento à entrega</h2>
+      <div class="grid c3">
+        <div class="card"><h3>Planejamento</h3><p>Mapeamos as decisões importantes: pesquisa, dados, governança, IA e visual.</p></div>
+        <div class="card"><h3>Construção</h3><p>Transformamos as decisões em 59 necessidades do produto e organizamos o trabalho em tarefas.</p></div>
+        <div class="card"><h3>Qualidade</h3><p>Escrevemos testes, revisamos o trabalho uns dos outros e fizemos uma auditoria final.</p></div>
+      </div>
+      <div class="note">Cada decisão e entrega ficou registrada no GitHub, com histórico e revisão.</div>
+    </section>
+
+    <section class="slide">
+      <span class="kicker">Quem fez o quê · 1/2</span>
+      <h2>Produto e engenharia</h2>
+      <div class="who">
+        <div class="card">
+          <h3>Silvia Monice <span class="role">Painel de ponta a ponta</span></h3>
+          <ul>
+            <li>Esqueleto e lista; visibilidade por perfil; filtros persistentes.</li>
+            <li>Ficha com Relato Original; linha do tempo; ações e Histórico.</li>
+            <li>Domínio: protocolo CT-AAAA-NNNN e prazo pela última devolutiva.</li>
+          </ul>
+          <span class="metric">11 commits · issues #12–#23 · PR #24</span>
+        </div>
+        <div class="card">
+          <h3>Fabiana Magnabosco <span class="role">Fabi · busca, mapa e qualidade</span></h3>
+          <ul>
+            <li>Busca por Protocolo e Busca Assistida (#21); mapa + lista (#22).</li>
+            <li>Acessibilidade e layout mobile (#23); refactor do painel (#28).</li>
+            <li>Guia de regras do projeto (#26); auditoria final (#37); revisão e integração de contribuições.</li>
+          </ul>
+          <span class="metric">27 commits · 9 PRs autorais integrados</span>
+        </div>
+        <div class="card">
+          <h3>Wendel Dalitesi <span class="role">Pesquisa, domínio e IA consultiva</span></h3>
+          <ul>
+            <li>Pesquisa do PGTA da TI Piaçaguera (#2) e modelo de dados (#3).</li>
+            <li>Escopo das Sugestões Consultivas de IA (#5) e glossário.</li>
+            <li>Revisão de IA (#19), conteúdo consultivo (#20), concluir Demanda (#25).</li>
+            <li>Cadastro comunitário e mapa satélite (#49); edição de posição com Histórico (#48, #50).</li>
+          </ul>
+          <span class="metric">23 commits · decisões #2–#6 · PRs #49/#50</span>
+        </div>
+      </div>
+      <div class="note">Métricas do git shortlog e do GitHub em 14/12/2026. Commits incluem merges e não medem esforço isoladamente.</div>
+    </section>
+
+    <section class="slide">
+      <span class="kicker">Quem fez o quê · 2/2</span>
+      <h2>Governança, experiência e entrega</h2>
+      <div class="who">
+        <div class="card">
+          <h3>Gui Hatsu <span class="role">Governança e privacidade</span></h3>
+          <ul>
+            <li>Decisão #4: três perfis e visibilidade Pública/Restrita.</li>
+            <li>Salvaguardas LGPD, consentimento, retenção e auditoria.</li>
+            <li>Acompanhamento do planejamento e das tarefas de implementação.</li>
+          </ul>
+          <span class="metric">Decisão registrada na Issue #4</span>
+        </div>
+        <div class="card">
+          <h3>Idalina Neves <span class="role">Experiência visual, spec e entrega</span></h3>
+          <ul>
+            <li>Decisão #6: protótipo com 3 variações; escolha da variação C.</li>
+            <li>Especificação do produto (59 necessidades) e tarefas #8–#11.</li>
+            <li>Versão 0.1.0: documentação, pacote e publicação; apresentação do projeto.</li>
+          </ul>
+          <span class="metric">Especificação · Versão 0.1.0</span>
+        </div>
+        <div class="card">
+          <h3>Apoio de IA <span class="role">Ferramenta, não pessoa</span></h3>
+          <ul>
+            <li>Agente de código T3 Code na implementação e nos testes.</li>
+            <li>Sempre sob revisão humana e code review independente.</li>
+            <li>Não decide prioridade, visibilidade ou voz comunitária.</li>
+          </ul>
+          <span class="metric">Apoio sob revisão humana</span>
+        </div>
+      </div>
+      <div class="note">A IA foi usada como ferramenta de engenharia; as decisões de produto, ética e governança permaneceram humanas.</div>
+    </section>
+
+    <section class="slide">
+      <span class="kicker">Resultados</span>
+      <h2>Primeira versão entregue e funcionando</h2>
+      <div class="grid c3">
+        <div class="card"><h3>48 tarefas concluídas</h3><p>Todas as tarefas planejadas foram concluídas; nenhuma pendência aberta.</p></div>
+        <div class="card"><h3>236 testes automáticos</h3><p>19 arquivos de teste; todos passando em ~40s.</p></div>
+        <div class="card"><h3>Novas funções</h3><p>Cadastro comunitário, mapa satélite e edição de posição com histórico.</p></div>
+      </div>
+      <div class="note">Versão 0.1.0 publicada; o projeto continua evoluindo · para rodar: <code>npx serve .</code></div>
+    </section>
+
+    <section class="slide">
+      <span class="kicker">Aprendizados</span>
+      <h2>O que o projeto nos ensinou</h2>
+      <div class="grid c2">
+        <div class="card"><h3>IA com papel definido</h3><p>Sugerir temas e órgãos é útil; decidir prioridade ou visibilidade não é papel da IA.</p></div>
+        <div class="card"><h3>Governança primeiro</h3><p>Perfis, consentimento e histórico foram definidos antes de usar qualquer modelo de IA.</p></div>
+        <div class="card"><h3>Testes com dados fictícios</h3><p>Assim validamos os fluxos sem expor pessoas ou comunidades reais.</p></div>
+        <div class="card"><h3>Entender o território</h3><p>O maior desafio foi transformar relatos e práticas comunitárias em um sistema que faça sentido e possa ser auditado.</p></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <span class="kicker">Sustentabilidade</span>
+      <h2>Alguém precisa comprar</h2>
+      <p class="lead" style="font-size:clamp(15px,1.6vw,19px);margin:0 0 10px">A primeira versão é um protótipo funcional. Para virar serviço permanente, precisa de alguém com um problema real e orçamento para pagar.</p>
+      <div class="grid c2">
+        <div class="card">
+          <h3>Por que alguém pagaria</h3>
+          <ul>
+            <li>Visibilidade e cobrança das demandas das comunidades.</li>
+            <li>Governança, auditoria e continuidade entre gestões.</li>
+            <li>IA consultiva que organiza o trabalho sem decidir pela comunidade.</li>
+            <li>Menos retrabalho e menos perda de informação entre gestões.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Quem pode comprar <span class="role">hipóteses a validar</span></h3>
+          <ul>
+            <li>Poder público e consórcios municipais/regionais.</li>
+            <li>Universidades e projetos de pesquisa ou extensão.</li>
+            <li>Organizações comunitárias e ONGs.</li>
+            <li>Empresas com obrigações socioambientais.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note">Próximo passo: conversar com possíveis compradores e testar se realmente pagariam; definir o modelo (assinatura por território, projeto piloto ou implantação).</div>
+    </section>
+
+    <section class="slide">
+      <span class="kicker">Limitações e próximos passos</span>
+      <h2>O que ainda falta</h2>
+      <div class="split">
+        <div>
+          <ul class="bullets">
+            <li>Ainda não tem banco de dados nem IA de verdade: os dados são fictícios e ficam na memória.</li>
+            <li>O mapa usa uma fonte não oficial de imagens de satélite; para uso real é preciso contratar um serviço confiável.</li>
+            <li>Algumas permissões são verificadas só na tela; no sistema real precisam ser verificadas no servidor.</li>
+            <li>O alerta de dados pessoais ajuda, mas não substitui a revisão humana.</li>
+          </ul>
+        </div>
+        <div>
+          <ul class="bullets">
+            <li>Falta testar a navegação com teclado e leitor de tela com pessoas.</li>
+            <li>Falta importar as matrizes do PGTA e criar relatórios e exportação.</li>
+            <li>A lista ainda não carrega em partes (paginação).</li>
+            <li>Falta publicar o site em um endereço público e enviar notificações.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note">Do protótipo para uso real: banco de dados, mapas licenciados, validação com as comunidades e um comprador disposto a pagar.</div>
+    </section>
+
+    <section class="slide cover">
+      <span class="kicker">Obrigado</span>
+      <div class="thanks">
+        <div>
+          <h1>Conecta Territórios</h1>
+          <p class="lead">Tecnologia com soberania comunitária: a IA apoia, a comunidade decide.</p>
+          <p class="meta">Silvia Monice · Fabiana Magnabosco · Wendel Dalitesi · Gui Hatsu · Idalina Neves<br>github.com/wendeldalitesi/iagenerativa · Versão 0.1.0</p>
+        </div>
+        <div class="qr-card">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAfQAAAH0AQMAAADxGE3JAAAABlBMVEX///8AAABVwtN+AAAACXBIWXMAAA7EAAAOxAGVKw4bAAACw0lEQVR4nO3dMZLqMAyAYTNbbMkROEqOlhwtR8kRtqRg0IttyVKybJMwzxS/mk2MP1MJO7JhUyKInjGIx3O9v5ar9eJbftYXp8urlzVmPB5/0rdUHGuHJY8Z+j5iul4LKnHD4/H9/UWTefVfa9LfLP9LgucXa9sa9+JH0TY8Hv9u/1dOr/3wePxHe6nzr0VbP89J52Q8Hv9OH3K1+pQkz7UtrqVNL2e7xOPx/b2HrZ9Lrrf602M7/4bA4/Hn/DZ269/Vh1y9xJx+HXg8/n/6tn6WWvStUW7zULEmLDH/f/B4/Dt8q/Wmsv7VuJcX9fl1yWPansxkNeEZj8d39dquC+mHX4qNaRupqZ6JSF4nTng8/hP81fO/Petq7J6JU60fS6tJ4fH44771HcXjqXPyGHLaalKyO5OEx+M7eX3+LbViy3UR/0zY7L/qOrvWlK3+jMfjT3k9V/Rsz6+NTTVLb3EojcXzF4/H9/I5rrVv9XPS0P2b3abrmP9s6sd4PP6gj+ta69LmZAlnekNbjpvOv3g8vpfXCPWnHJ7cNRZjL/Zv8Hj8UT/4sYew/m19xc8/+Jh+zhePx/f0KSU71zv5+UHZ1J/ad1LDUjp8fuDx+IN+yDf3fXvzoyX3YHleQKz/4vH4zj5fTL5/o2m/31MN6+xd/uPx+C5+W2tqfb8dpTjm4GvqhMfjz3vNX9sgLSkaak2hLccooQ2Px3+AT7tz9e2sfas/2VDtMwGPx5/z22jn72sMfiZCfr0PHo/v7QfxCHl98daHF6c25wwXfQs8Hn/cJ4sw/7bn1ynfBV/62e2Mx+N7+4vexPVzq//uzg9q/Pr+DR6Pf4MXf1bd/P+XefObSH5OH4/Hf47X75+GsO96i52TmOzDIeHx+LPeYgxnjUQ0f/O9rn/DbzLg8fjP8B4+/4p1GV/lfx1zwePxnT1B9It/etRcsenzfd4AAAAASUVORK5CYII=" alt="QR code para acessar o site do projeto">
+          <p><strong>Escaneie para acessar</strong>democrats-screens-arizona-banner.trycloudflare.com</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="footer">
+    <span class="hint">Use ← → ou clique · Conecta Territórios · 2026</span>
+    <div class="nav">
+      <button id="prev" aria-label="Slide anterior">←</button>
+      <span id="counter">1 / 20</span>
+      <button id="next" aria-label="Próximo slide">→</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const slides = [...document.querySelectorAll('.slide')]
+  let i = 0
+  function show(n){
+    i = (n + slides.length) % slides.length
+    slides.forEach((s, k) => s.classList.toggle('active', k === i))
+    document.getElementById('counter').textContent = (i + 1) + ' / ' + slides.length
+    try { history.replaceState(null, '', '#' + (i + 1)) } catch (e) {}
+  }
+  document.getElementById('prev').onclick = () => show(i - 1)
+  document.getElementById('next').onclick = () => show(i + 1)
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); show(i + 1) }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); show(i - 1) }
+  })
+  const start = parseInt(location.hash.slice(1), 10)
+  show(Number.isFinite(start) && start > 0 ? start - 1 : 0)
+</script>
+</body>
+</html>
