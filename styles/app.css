@@ -475,11 +475,16 @@ body {
 
 .campo__opcao span {
   min-width: 0;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .campo__opcao input {
   flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
   accent-color: var(--cor-primaria);
 }
 
@@ -499,7 +504,7 @@ body {
   resize: vertical;
 }
 
-.campo input,
+.campo input:not([type="checkbox"]):not([type="radio"]),
 .campo select {
   min-height: 2.75rem;
   padding: 0.45rem 0.5rem;
@@ -915,7 +920,7 @@ body {
   line-height: 1.45;
 }
 
-.acao-form .campo input,
+.acao-form .campo input:not([type="checkbox"]):not([type="radio"]),
 .acao-form .campo select {
   width: 100%;
   padding: 0.45rem 0.5rem;
@@ -1198,7 +1203,7 @@ body {
   gap: 0.55rem;
 }
 
-.revisao__form .campo input,
+.revisao__form .campo input:not([type="checkbox"]):not([type="radio"]),
 .revisao__form .campo textarea {
   width: 100%;
   padding: 0.45rem 0.5rem;
